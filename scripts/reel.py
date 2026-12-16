@@ -36,8 +36,8 @@ FUTURA = "/System/Library/Fonts/Supplemental/Futura.ttc"
 
 ASS_HEAD = """[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {W}
+PlayResY: {H}
 WrapStyle: 0
 
 [V4+ Styles]
@@ -87,27 +87,38 @@ def segment(seg, path, tmp):
         card = tmp / f"{path.stem}.jpg"
         endcard(seg, card)
         src, vf = ["-loop", "1", "-t", str(seg["dur"]), "-i", str(card)], f"fps={FPS},format=yuv420p"
-    elif "image" in seg:
+    elif "image" in seg and not seg.get("fit"):
         z = seg.get("zoom", 0.0007)
         # upscale 2x before zoompan so the slow zoom does not shimmer
         vf = (f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},"
               f"zoompan=z='min(zoom+{z},1.12)':d={frames}:s={W}x{H}:fps={FPS}"
               ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)',format=yuv420p")
         src = ["-loop", "1", "-t", str(seg["dur"]), "-i", str(ROOT / seg["image"])]
-    else:
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+    elif seg.get("fit"):  # other aspect ratio: whole frame on a blurred fill, nothing cropped away
+        vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30[bg];"
+              f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+              f"fps={FPS},setpts=PTS/{seg.get('speed', 1.0)},format=yuv420p")
+        if "image" in seg:
+            src = ["-loop", "1", "-t", str(seg["dur"]), "-i", str(ROOT / seg["image"])]
+        else:
+            src = ["-ss", str(seg.get("start", 0)), "-t", str(seg["dur"] * seg.get("speed", 1.0)),
+                   "-i", str(ROOT / seg["video"])]
+    else:  # "cx": horizontal crop centre 0..1 (0.5 = middle), for subjects off-centre in landscape clips
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+              f"crop={W}:{H}:(iw-ow)*{seg.get('cx', 0.5)}:(ih-oh)/2,fps={FPS},"
               f"setpts=PTS/{seg.get('speed', 1.0)},format=yuv420p")
-        if seg.get("grade"):  # e.g. "eq=saturation=0.25:contrast=1.05" for the muted Still going look
-            vf = vf.replace(",format=yuv420p", "," + seg["grade"] + ",format=yuv420p")
         src = ["-ss", str(seg.get("start", 0)), "-t", str(seg["dur"] * seg.get("speed", 1.0)),
                "-i", str(ROOT / seg["video"])]
+    if seg.get("grade"):  # e.g. "eq=saturation=0.25:contrast=1.05" for the muted Still going look
+        vf = vf.replace(",format=yuv420p", "," + seg["grade"] + ",format=yuv420p")
     run([*src, "-vf", vf, "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "medium",
          "-crf", "18", str(path)])
 
 
 def main():
-    global XF
+    global XF, W, H
     spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
+    W, H = spec.get("size", [W, H])  # [1920, 1080] for landscape
     XF = spec.get("xf", XF)  # 0.04 = near hard cut (viral formats)
     out = ROOT / spec["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -132,16 +143,23 @@ def main():
         ass = tmp / "t.ass"
         lines = []
         for t in spec.get("texts", []):
-            tags = "\\fad(300,300)" + ("\\pos(%d,%d)" % tuple(t["pos"]) if "pos" in t else "")
+            tags = "\\fad(%s)" % t.get("fad", "300,300") + ("\\pos(%d,%d)" % tuple(t["pos"]) if "pos" in t else "")
             text = t["text"].replace("\n", "\\N")
             lines.append(f"Dialogue: 0,{ts(t['t0'])},{ts(t['t1'])},{t.get('style', 'Sub')},,0,0,0,,{{{tags}}}{text}\n")
-        ass.write_text(ASS_HEAD + "".join(lines))
+        ass.write_text(ASS_HEAD.replace("{W}", str(W)).replace("{H}", str(H)) + "".join(lines))
         chain.append(f"[{last}]ass='{ass}'[v]" if chain else f"[0:v]ass='{ass}'[v]")
-        run([*inputs, "-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=44100:cl=stereo",
-             "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{len(parts)}:a",
+        if spec.get("music"):  # own/royalty-free track only; fades in/out, volume via "music_vol"
+            audio = ["-i", spec["music"]]
+            chain.append(f"[{len(parts)}:a]atrim=0:{total:.3f},volume={spec.get('music_vol', 0.8)},"
+                         f"afade=t=in:d=0.2,afade=t=out:st={total - 1.5:.3f}:d=1.5[a]")
+            amap = "[a]"
+        else:
+            audio, amap = ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=44100:cl=stereo"], f"{len(parts)}:a"
+        run([*inputs, *audio,
+             "-filter_complex", ";".join(chain), "-map", "[v]", "-map", amap,
              "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(out)])
-    print(f"{out.relative_to(ROOT)}  {total:.1f}s")
+    print(f"{out}  {total:.1f}s")
 
 
 if __name__ == "__main__":

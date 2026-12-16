@@ -1,0 +1,20 @@
+{
+ "out": "assets/reels/16-december-14.mp4",
+ "xf": 0.3,
+ "music": "clips/dec14-music.wav",
+ "music_vol": 0.6,
+ "segments": [
+  {"image": "clips/dec14-view.jpg", "dur": 3.0, "zoom": 0.0004},
+  {"video": "clips/dec14-slope.mp4", "start": 2.5, "dur": 5.5},
+  {"video": "clips/dec14-trees.mp4", "start": 4.8, "dur": 5.3},
+  {"video": "clips/dec14-onsen-blur.mp4", "start": 3.9, "dur": 2.8},
+  {"video": "clips/dec14-onsen.mp4", "start": 13.0, "dur": 3.5}
+ ],
+ "texts": [
+  {"t0": 0.3, "t1": 2.6, "text": "It's December 14.", "style": "Serif", "pos": [540, 520]},
+  {"t0": 3.0, "t1": 7.7, "text": "Winter has barely started.", "style": "Serif", "pos": [540, 520]},
+  {"t0": 8.2, "t1": 12.7, "text": "Hokkaido already\nlooks like this.", "style": "Serif", "pos": [540, 520]},
+  {"t0": 13.2, "t1": 15.3, "text": "Then straight into the onsen.", "style": "Serif", "pos": [540, 520]},
+  {"t0": 15.8, "t1": 18.5, "text": "January and February\nare still to come.", "style": "Serif", "pos": [540, 520]}
+ ]
+}

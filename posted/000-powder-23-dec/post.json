@@ -4,5 +4,9 @@
   "format": "feed",
   "platforms": [
     "facebook"
-  ]
+  ],
+  "published": {
+    "at": "2026-12-23T08:44:05Z",
+    "facebook": "1686172992989880"
+  }
 }

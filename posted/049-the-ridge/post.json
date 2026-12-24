@@ -7,5 +7,9 @@
     "instagram",
     "facebook"
   ],
-  "format": "story"
+  "format": "story",
+  "published": {
+    "at": "2026-12-24T15:36:24Z",
+    "facebook": "2287869185476894"
+  }
 }

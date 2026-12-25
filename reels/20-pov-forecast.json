@@ -1,0 +1,63 @@
+{
+ "out": "assets/reels/20-pov-forecast.mp4",
+ "xf": 0.04,
+ "segments": [
+  {
+   "video": "clips/BJC_2329.MOV",
+   "start": 0.5,
+   "dur": 3.0
+  },
+  {
+   "video": "clips/20260125_093813.mp4",
+   "start": 4.0,
+   "dur": 2.5
+  },
+  {
+   "video": "clips/IMG_8789.MOV",
+   "start": 10.0,
+   "dur": 3.5
+  },
+  {
+   "video": "clips/powder-23dec.mp4",
+   "start": 19.0,
+   "dur": 4.5
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 5.0,
+   "text": "POV:",
+   "style": "Box",
+   "pos": [
+    540,
+    560
+   ],
+   "pop": true
+  },
+  {
+   "t0": 0.3,
+   "t1": 5.0,
+   "text": "THE FORECAST\nCHANGED\n*OVERNIGHT*",
+   "style": "Punch",
+   "pos": [
+    540,
+    820
+   ],
+   "size": 150,
+   "pop": true
+  },
+  {
+   "t0": 5.3,
+   "t1": 13.3,
+   "text": "YOUR GUIDE\nALREADY KNOWS\nWHERE THE\n*SNOW* WENT",
+   "style": "Punch",
+   "pos": [
+    540,
+    880
+   ],
+   "size": 140,
+   "pop": true
+  }
+ ]
+}

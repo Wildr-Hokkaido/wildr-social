@@ -1,0 +1,104 @@
+{
+ "out": "assets/reels/19-no-rental-car.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "video": "clips/20260125_093813.mp4",
+   "start": 1.0,
+   "dur": 3.5
+  },
+  {
+   "video": "clips/IMG_8707.MOV",
+   "start": 1.0,
+   "dur": 3.2
+  },
+  {
+   "video": "clips/20260125_093813.mp4",
+   "start": 6.0,
+   "dur": 2.8
+  },
+  {
+   "video": "clips/powder-23dec.mp4",
+   "start": 15.5,
+   "dur": 4.0
+  },
+  {
+   "endcard": true,
+   "dur": 2.8,
+   "line1": "Airport pickup at Asahikawa",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 3.1,
+   "text": "SKIING\n*HOKKAIDO*?",
+   "style": "Punch",
+   "pos": [
+    540,
+    720
+   ],
+   "size": 190,
+   "pop": true
+  },
+  {
+   "t0": 0.6,
+   "t1": 3.1,
+   "text": "You don't need a rental car",
+   "style": "Box",
+   "pos": [
+    540,
+    1000
+   ],
+   "pop": true
+  },
+  {
+   "t0": 3.4,
+   "t1": 6.0,
+   "text": "EVERY\n*MORNING*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "size": 170,
+   "pop": true
+  },
+  {
+   "t0": 3.7,
+   "t1": 6.0,
+   "text": "we check where the snow fell overnight",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.5,
+   "text": "THEN WE\n*DRIVE* YOU\nTHERE",
+   "style": "Punch",
+   "pos": [
+    540,
+    860
+   ],
+   "size": 160,
+   "pop": true
+  },
+  {
+   "t0": 8.8,
+   "t1": 12.0,
+   "text": "YOUR JOB:\n*SKI*",
+   "style": "Punch",
+   "pos": [
+    540,
+    860
+   ],
+   "size": 200,
+   "pop": true
+  }
+ ]
+}

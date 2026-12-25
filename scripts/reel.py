@@ -20,6 +20,7 @@ Text times are on the final timeline. Photos get a slow zoom, segments crossfade
 No music: add a trending sound in Instagram when publishing.
 """
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -49,6 +50,9 @@ Style: Low,Futura,74,&H00FFFFFF,&H00FFFFFF,&H6E0F172A,&H00000000,-1,0,0,0,100,10
 Style: Hook,Futura,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,3,4,8,80,80,330,1
 Style: Serif,Georgia,72,&H00FFFFFF,&H00FFFFFF,&H8C000000,&H00000000,0,0,0,0,100,100,0,0,3,18,0,5,110,110,0,1
 Style: Top,DIN Condensed,130,&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,-1,0,0,0,100,100,1,0,1,4,5,8,80,80,240,1
+Style: Punch,Futura Condensed ExtraBold,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,8,5,70,70,0,1
+Style: Box,Futura Condensed ExtraBold,82,&H002A170F,&H002A170F,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,22,0,5,90,90,0,1
+Style: Num,Futura Condensed ExtraBold,420,&H003FD2FF,&H003FD2FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,10,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -144,7 +148,12 @@ def main():
         lines = []
         for t in spec.get("texts", []):
             tags = "\\fad(%s)" % t.get("fad", "300,300") + ("\\pos(%d,%d)" % tuple(t["pos"]) if "pos" in t else "")
-            text = t["text"].replace("\n", "\\N")
+            if t.get("size"):
+                tags += "\\fs%d" % t["size"]
+            if t.get("pop"):  # scale in from 70 % with a small overshoot, the way Reels captions land
+                tags += "\\fscx70\\fscy70\\t(0,110,\\fscx108\\fscy108)\\t(110,190,\\fscx100\\fscy100)"
+            # *word* = accent colour (Wildr yellow), so one word per line carries the eye
+            text = re.sub(r"\*(.+?)\*", r"{\\c&H003FD2FF&}\1{\\c}", t["text"]).replace("\n", "\\N")
             lines.append(f"Dialogue: 0,{ts(t['t0'])},{ts(t['t1'])},{t.get('style', 'Sub')},,0,0,0,,{{{tags}}}{text}\n")
         ass.write_text(ASS_HEAD.replace("{W}", str(W)).replace("{H}", str(H)) + "".join(lines))
         chain.append(f"[{last}]ass='{ass}'[v]" if chain else f"[0:v]ass='{ass}'[v]")

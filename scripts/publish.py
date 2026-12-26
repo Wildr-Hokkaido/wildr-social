@@ -18,7 +18,11 @@ post.json format:
     {
       "caption": "text with \n\n line breaks and #hashtags",
       "images": ["assets/LM_06584.jpg", "assets/DSCF3430.jpg"],
-      "platforms": ["instagram", "facebook"]
+      "platforms": ["instagram", "facebook"],
+      "location_id": "123",            optional, a Facebook Page with a location (IG feed/reels)
+      "user_tags": ["someaccount"],    optional, public IG usernames (feed image/reel, stories)
+      "collaborators": ["guestname"],  optional, up to 3 IG usernames who must accept (feed/reels)
+      "cover": "assets/x.jpg",         optional reel cover; or "thumb_offset": 1500 (ms)
     }
 """
 import json
@@ -122,8 +126,28 @@ def publish_facebook_story(page_id, token, media_url, is_video):
     return story_id
 
 
-def publish_instagram_story(ig_id, token, media_url, is_video):
-    params = {"media_type": "STORIES", "access_token": token}
+def ig_extras(post, kind, raw_url):
+    """Optional Instagram fields from post.json. kind: image | reel | story | carousel."""
+    out = {}
+    loc = post.get("location_id") or os.environ.get("DEFAULT_LOCATION_ID")
+    if loc and kind != "story":
+        out["location_id"] = loc
+    tags = post.get("user_tags") or []
+    if tags and kind != "carousel":
+        xy = {"x": 0.5, "y": 0.5} if kind == "image" else {}
+        out["user_tags"] = json.dumps([{"username": u.lstrip("@"), **xy} for u in tags])
+    if post.get("collaborators") and kind != "story":
+        out["collaborators"] = json.dumps([u.lstrip("@") for u in post["collaborators"][:3]])
+    if kind == "reel":
+        if post.get("cover"):
+            out["cover_url"] = raw_url(post["cover"])
+        elif post.get("thumb_offset"):
+            out["thumb_offset"] = str(post["thumb_offset"])
+    return out
+
+
+def publish_instagram_story(ig_id, token, media_url, is_video, extra=None):
+    params = {"media_type": "STORIES", "access_token": token, **(extra or {})}
     params["video_url" if is_video else "image_url"] = media_url
     container = api(f"{ig_id}/media", params)["id"]
     wait_ready(container, token, attempts=60)
@@ -132,7 +156,7 @@ def publish_instagram_story(ig_id, token, media_url, is_video):
     return result["id"]
 
 
-def publish_instagram_reel(ig_id, token, caption, video_url):
+def publish_instagram_reel(ig_id, token, caption, video_url, extra=None):
     container = api(
         f"{ig_id}/media",
         {
@@ -141,6 +165,7 @@ def publish_instagram_reel(ig_id, token, caption, video_url):
             "caption": caption,
             "share_to_feed": "true",
             "access_token": token,
+            **(extra or {}),
         },
     )["id"]
     wait_ready(container, token, attempts=60)  # video processing takes a while
@@ -149,11 +174,11 @@ def publish_instagram_reel(ig_id, token, caption, video_url):
     return result["id"]
 
 
-def publish_instagram(ig_id, token, caption, image_urls):
+def publish_instagram(ig_id, token, caption, image_urls, extra=None):
     if len(image_urls) == 1:
         container = api(
             f"{ig_id}/media",
-            {"image_url": image_urls[0], "caption": caption, "access_token": token},
+            {"image_url": image_urls[0], "caption": caption, "access_token": token, **(extra or {})},
         )["id"]
     else:
         children = []
@@ -172,6 +197,7 @@ def publish_instagram(ig_id, token, caption, image_urls):
                 "children": ",".join(children),
                 "caption": caption,
                 "access_token": token,
+                **(extra or {}),
             },
         )["id"]
     wait_ready(container, token)
@@ -225,6 +251,8 @@ def main():
     if dry:
         print("[dry-run] caption:\n" + caption)
         print("[dry-run] urls:\n" + "\n".join(media_urls))
+        kind = "story" if fmt == "story" else "reel" if video else "image" if len(media_urls) == 1 else "carousel"
+        print("[dry-run] instagram extras:", ig_extras(post, kind, raw_url))
         return
 
     token = os.environ["META_TOKEN"]
@@ -238,7 +266,7 @@ def main():
         # Stories take one media item; caption text is not shown on stories.
         if "instagram" in platforms:
             results["instagram"] = publish_instagram_story(
-                ig_id, token, media_urls[0], bool(video)
+                ig_id, token, media_urls[0], bool(video), ig_extras(post, "story", raw_url)
             )
         if "facebook" in platforms:
             results["facebook"] = publish_facebook_story(
@@ -247,9 +275,12 @@ def main():
     else:
         if "instagram" in platforms:
             if video:
-                results["instagram"] = publish_instagram_reel(ig_id, token, caption, media_urls[0])
+                results["instagram"] = publish_instagram_reel(
+                    ig_id, token, caption, media_urls[0], ig_extras(post, "reel", raw_url))
             else:
-                results["instagram"] = publish_instagram(ig_id, token, caption, media_urls)
+                kind = "image" if len(media_urls) == 1 else "carousel"
+                results["instagram"] = publish_instagram(
+                    ig_id, token, caption, media_urls, ig_extras(post, kind, raw_url))
         if "facebook" in platforms:
             if video:
                 results["facebook"] = publish_facebook_reel(page_id, token, caption, media_urls[0])

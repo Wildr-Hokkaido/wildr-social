@@ -1,0 +1,17 @@
+name: Instagram research
+on:
+  workflow_dispatch:
+    inputs:
+      users:
+        description: "Comma-separated Instagram usernames"
+        required: true
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          USERS: ${{ inputs.users }}
+        run: python3 scripts/lookup.py

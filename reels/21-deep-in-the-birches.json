@@ -1,0 +1,93 @@
+{
+ "out": "assets/reels/21-deep-in-the-birches.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "video": "clips/IMG_8740.MOV",
+   "start": 3.0,
+   "dur": 3.2
+  },
+  {
+   "image": "assets/story/LM_06506.jpg",
+   "dur": 2.4
+  },
+  {
+   "video": "clips/IMG_4802.MOV",
+   "start": 2.0,
+   "dur": 3.0
+  },
+  {
+   "image": "assets/story/LM_06547.jpg",
+   "dur": 2.4
+  },
+  {
+   "video": "clips/VID-20260214-WA0005.mp4",
+   "start": 6.0,
+   "dur": 3.0
+  },
+  {
+   "image": "assets/story/LM_06551.jpg",
+   "dur": 2.4
+  },
+  {
+   "video": "clips/20260220_115714.mp4",
+   "start": 1.0,
+   "dur": 3.0
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 3.0,
+   "text": "THIS IS\n*JANUARY*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "pop": true,
+   "size": 170
+  },
+  {
+   "t0": 0.5,
+   "t1": 3.0,
+   "text": "tree skiing in central Hokkaido",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 7.9,
+   "t1": 9.9,
+   "text": "DEEP\n*BIRCH*\nFORESTS",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 14.8,
+   "t1": 17.4,
+   "text": "SAME AGAIN\n*TOMORROW*",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 130
+  }
+ ]
+}

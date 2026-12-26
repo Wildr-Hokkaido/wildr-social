@@ -1,0 +1,82 @@
+{
+ "out": "assets/reels/23-snowboarders.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "image": "assets/story/DSCF3479.jpg",
+   "dur": 2.4
+  },
+  {
+   "image": "assets/story/DSCF3488.jpg",
+   "dur": 2.4
+  },
+  {
+   "image": "assets/story/LM_06383.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06482.jpg",
+   "dur": 2.4
+  },
+  {
+   "video": "clips/IMG_4802.MOV",
+   "start": 6.0,
+   "dur": 3.0
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 2.2,
+   "text": "SNOW\n*BOARDERS*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "pop": true,
+   "size": 170
+  },
+  {
+   "t0": 0.4,
+   "t1": 2.2,
+   "text": "this one is for you",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 4.4,
+   "t1": 6.6,
+   "text": "BOOTPACK\nOR *SPLIT*",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.4,
+   "text": "TREES THAT\n*FLOAT*",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 140
+  }
+ ]
+}

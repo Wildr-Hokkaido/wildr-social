@@ -1,0 +1,130 @@
+{
+ "out": "assets/reels/22-three-kinds-of-days.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "image": "assets/story/LM_06129.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06135.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06401.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06421.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/DSCF3432.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/DSCF3398.jpg",
+   "dur": 2.6
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 2.4,
+   "text": "3 KINDS\nOF *DAYS*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "pop": true,
+   "size": 170
+  },
+  {
+   "t0": 0.4,
+   "t1": 2.4,
+   "text": "in Hokkaido, and how we choose",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.6,
+   "text": "1",
+   "style": "Num",
+   "pos": [
+    540,
+    560
+   ],
+   "pop": true
+  },
+  {
+   "t0": 2.55,
+   "t1": 4.6,
+   "text": "STORM DAY\nIN THE *TREES*",
+   "style": "Punch",
+   "pos": [
+    540,
+    1080
+   ],
+   "pop": true,
+   "size": 130
+  },
+  {
+   "t0": 7.0,
+   "t1": 9.2,
+   "text": "2",
+   "style": "Num",
+   "pos": [
+    540,
+    560
+   ],
+   "pop": true
+  },
+  {
+   "t0": 7.15,
+   "t1": 9.2,
+   "text": "BLUE SKY\nON THE *VOLCANO*",
+   "style": "Punch",
+   "pos": [
+    540,
+    1080
+   ],
+   "pop": true,
+   "size": 130
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.8,
+   "text": "3",
+   "style": "Num",
+   "pos": [
+    540,
+    560
+   ],
+   "pop": true
+  },
+  {
+   "t0": 11.75,
+   "t1": 13.8,
+   "text": "LONG WALK\n*BIG* VIEW",
+   "style": "Punch",
+   "pos": [
+    540,
+    1080
+   ],
+   "pop": true,
+   "size": 130
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "out": "assets/reels/25-small-groups.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "image": "assets/story/LM_06356.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06527.jpg",
+   "dur": 2.4
+  },
+  {
+   "image": "assets/story/LM_06369.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "assets/story/LM_06529.jpg",
+   "dur": 2.4
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 2.4,
+   "text": "SMALL\n*GROUPS*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "pop": true,
+   "size": 170
+  },
+  {
+   "t0": 0.4,
+   "t1": 2.4,
+   "text": "on purpose",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.5,
+   "text": "MAX *SIX*\nGUESTS\nPER GUIDE",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 6.9,
+   "t1": 8.9,
+   "text": "YOUR *PACE*",
+   "style": "Punch",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true,
+   "size": 150
+  }
+ ]
+}

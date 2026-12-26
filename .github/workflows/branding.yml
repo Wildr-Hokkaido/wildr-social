@@ -1,0 +1,20 @@
+name: Facebook page picture and cover
+on:
+  workflow_dispatch:
+    inputs:
+      picture:
+        description: "Repo path of the profile picture (blank = keep)"
+        default: ""
+      cover:
+        description: "Repo path of the cover photo (blank = keep)"
+        default: ""
+jobs:
+  branding:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          PICTURE: ${{ inputs.picture }}
+          COVER: ${{ inputs.cover }}
+        run: curl -s "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/scripts/page_branding.py" | python3 -

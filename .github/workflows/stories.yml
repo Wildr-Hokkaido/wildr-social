@@ -3,7 +3,7 @@ name: Publish next story
 on:
   schedule:
     # Tue/Thu/Sat 08:00 UTC = 18:00 AEST / 10:00 CEST
-    - cron: "0 8 * * 2,4,6"
+    - cron: "0 8,18 * * *"   # twice daily in season (PE 26 Dec 2026)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -39,4 +39,4 @@ jobs:
           git config user.email "actions@github.com"
           git add -A
           git diff --cached --quiet || git commit -m "Published story $(date -u +%F)"
-          git push
+          git pull --rebase -q origin main && git push   # feed and story runs can land on the same hour

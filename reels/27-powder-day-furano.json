@@ -1,0 +1,167 @@
+{
+ "out": "assets/reels/27-powder-day-furano.mp4",
+ "xf": 0.3,
+ "segments": [
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC17C5C877C51C30508AF73CCB873A3E.mp4",
+   "start": 2.0,
+   "dur": 3.2
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC1DD388583A04D3D78AAE6109AB8BCA.mp4",
+   "start": 7.0,
+   "dur": 4.0
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC34BF8341F456712B10A6ABD0F59AD6.mp4",
+   "start": 2.5,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC29CEEF6DEF7868FA16E51B18FC962A.mp4",
+   "start": 4.0,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC0F9136DBBFED9F52E6B34E277AF009.mp4",
+   "start": 5.5,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC95334285A4C0B1901F42206F54E92E.mp4",
+   "start": 11.0,
+   "dur": 4.0
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC49545CC2822029340F98C95F998E22.mp4",
+   "start": 25.0,
+   "dur": 4.0
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC8B054AE779AB503975444BD01BD316.mp4",
+   "start": 6.0,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/ACA20871302E25F5C3C78B1C388439AD.mp4",
+   "start": 16.5,
+   "dur": 4.0
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC48A1FC4C12543C83E58D959290AD27.mp4",
+   "start": 4.4,
+   "dur": 2.3
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/ACC4F1030EA64B7890AABD83B141A0D6.mp4",
+   "start": 13.0,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/ACD6DD03AAD58074A9540D1AFB41D6E5.mp4",
+   "start": 11.0,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/AC4615ACFE7CD4BFD82349737DACEEC2.mp4",
+   "start": 18.0,
+   "dur": 3.5
+  },
+  {
+   "video": "(WhatsApp, Wildr \u00d7 Kinnerfors 27 Dec, not in repo)/ACEF7DD2667FF3C00333C7D45C8A17E7.mp4",
+   "start": 6.0,
+   "dur": 3.6
+  },
+  {
+   "endcard": true,
+   "dur": 3.0,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 4.4,
+   "text": "POWDER DAY\nIN *FURANO*",
+   "style": "Punch",
+   "pos": [
+    540,
+    760
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 0.5,
+   "t1": 4.4,
+   "text": "today with our guests",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 6.750000000000001,
+   "t1": 13.0,
+   "text": "SKIN *UP*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 13.15,
+   "t1": 19.9,
+   "text": "DROP *IN*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 23.749999999999996,
+   "t1": 30.499999999999996,
+   "text": "DEEP IN\nTHE *TREES*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 32.64999999999999,
+   "t1": 38.9,
+   "text": "FRESH\n*TRACKS*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 39.05,
+   "t1": 45.4,
+   "text": "THIS IS\n*HOKKAIDO*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 140
+  }
+ ]
+}

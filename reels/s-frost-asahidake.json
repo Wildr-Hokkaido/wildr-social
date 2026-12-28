@@ -1,0 +1,28 @@
+{
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/sj22.mp4",
+   "start": 0.5,
+   "dur": 3.0
+  },
+  {
+   "video": "clips/tnvn-2812/sj24.mp4",
+   "start": 14.5,
+   "dur": 3.5
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 6.3,
+   "text": "Asahidake, 28 December",
+   "style": "Box",
+   "pos": [
+    540,
+    1500
+   ],
+   "pop": true
+  }
+ ],
+ "out": "assets/story/s-frost-asahidake-2026-12-28.mp4"
+}

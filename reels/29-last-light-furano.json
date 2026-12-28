@@ -1,0 +1,52 @@
+{
+ "xf": 0.5,
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/c54.mp4",
+   "start": 24,
+   "dur": 4.0
+  },
+  {
+   "video": "clips/tnvn-2812/c55.mp4",
+   "start": 3.0,
+   "dur": 5.0
+  },
+  {
+   "video": "clips/tnvn-2812/c55.mp4",
+   "start": 10.0,
+   "dur": 4.5
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 3.8,
+   "text": "LAST RUN\nOF THE *DAY*",
+   "style": "Punch",
+   "pos": [
+    540,
+    640
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 0.6,
+   "t1": 3.8,
+   "text": "Furano, 27 December",
+   "style": "Box",
+   "pos": [
+    540,
+    900
+   ],
+   "pop": true
+  }
+ ],
+ "out": "assets/reels/29-last-light-furano.mp4"
+}

@@ -1,0 +1,100 @@
+{
+ "xf": 0.04,
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/c21.mp4",
+   "start": 4,
+   "dur": 3.4,
+   "speed": 2.5
+  },
+  {
+   "video": "clips/tnvn-2812/sj23.mp4",
+   "start": 0.3,
+   "dur": 3.0
+  },
+  {
+   "video": "clips/tnvn-2812/sj24.mp4",
+   "start": 18.0,
+   "dur": 3.0,
+   "cx": 0.35
+  },
+  {
+   "video": "clips/tnvn-2812/sj22.mp4",
+   "start": 0.8,
+   "dur": 2.4
+  },
+  {
+   "video": "clips/tnvn-2812/sj24.mp4",
+   "start": 14.5,
+   "dur": 3.2
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski with us this winter",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.1,
+   "t1": 3.4,
+   "text": "MY\n*COMMUTE*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 0.4,
+   "t1": 3.4,
+   "text": "Kamifurano to Asahidake",
+   "style": "Box",
+   "pos": [
+    540,
+    1010
+   ],
+   "pop": true
+  },
+  {
+   "t0": 3.45,
+   "t1": 6.4,
+   "text": "MY\n*OFFICE*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 6.45,
+   "t1": 9.4,
+   "text": "MY\n*COWORKER*",
+   "style": "Punch",
+   "pos": [
+    540,
+    700
+   ],
+   "pop": true,
+   "size": 150
+  },
+  {
+   "t0": 9.45,
+   "t1": 11.8,
+   "text": "THE DRESS\n*CODE*",
+   "style": "Punch",
+   "pos": [
+    540,
+    640
+   ],
+   "pop": true,
+   "size": 140
+  }
+ ],
+ "out": "assets/reels/28-commute-asahidake.mp4"
+}

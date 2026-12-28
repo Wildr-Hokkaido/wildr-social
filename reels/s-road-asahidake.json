@@ -1,0 +1,24 @@
+{
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/c21.mp4",
+   "start": 0,
+   "dur": 6.0,
+   "speed": 3.0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 5.9,
+   "text": "The road up to Asahidake, 28 December",
+   "style": "Box",
+   "pos": [
+    540,
+    1500
+   ],
+   "pop": true
+  }
+ ],
+ "out": "assets/story/s-road-asahidake-2026-12-28.mp4"
+}

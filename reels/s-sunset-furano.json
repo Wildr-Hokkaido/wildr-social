@@ -1,0 +1,23 @@
+{
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/c55.mp4",
+   "start": 2.0,
+   "dur": 7.0
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 6.9,
+   "text": "Last light in Furano, 27 December",
+   "style": "Box",
+   "pos": [
+    540,
+    1500
+   ],
+   "pop": true
+  }
+ ],
+ "out": "assets/story/s-sunset-furano-2026-12-28.mp4"
+}

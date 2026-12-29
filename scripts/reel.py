@@ -53,6 +53,11 @@ Style: Top,DIN Condensed,130,&H00FFFFFF,&H00FFFFFF,&H50000000,&H64000000,-1,0,0,
 Style: Punch,Futura Condensed ExtraBold,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,8,5,70,70,0,1
 Style: Box,Futura Condensed ExtraBold,82,&H002A170F,&H002A170F,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,22,0,5,90,90,0,1
 Style: Num,Futura Condensed ExtraBold,420,&H003FD2FF,&H003FD2FF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,10,10,5,60,60,0,1
+Style: BPunch,Bricolage Cond XB,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,8,5,70,70,0,1
+Style: BBig,Bricolage XB,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6,6,5,80,80,0,1
+Style: BBox,Bricolage XB,80,&H002A170F,&H002A170F,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,20,0,5,90,90,0,1
+Style: BChat,Bricolage SB,84,&H00201A14,&H00201A14,&H00C6F8DC,&H00000000,0,0,0,0,100,100,0,0,3,26,0,5,90,90,0,1
+Style: BName,Bricolage SB,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,3,3,5,90,90,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -102,8 +107,8 @@ def segment(seg, path, tmp):
         vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30[bg];"
               f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,"
               f"fps={FPS},setpts=PTS/{seg.get('speed', 1.0)},format=yuv420p")
-        if "image" in seg:
-            src = ["-loop", "1", "-t", str(seg["dur"]), "-i", str(ROOT / seg["image"])]
+        if "image" in seg:  # +1 s: fps= drops the last frame and xfade then ends the reel early; -frames:v trims
+            src = ["-loop", "1", "-t", str(seg["dur"] + 1), "-i", str(ROOT / seg["image"])]
         else:
             src = ["-ss", str(seg.get("start", 0)), "-t", str(seg["dur"] * seg.get("speed", 1.0)),
                    "-i", str(ROOT / seg["video"])]
@@ -156,7 +161,8 @@ def main():
             text = re.sub(r"\*(.+?)\*", r"{\\c&H003FD2FF&}\1{\\c}", t["text"]).replace("\n", "\\N")
             lines.append(f"Dialogue: 0,{ts(t['t0'])},{ts(t['t1'])},{t.get('style', 'Sub')},,0,0,0,,{{{tags}}}{text}\n")
         ass.write_text(ASS_HEAD.replace("{W}", str(W)).replace("{H}", str(H)) + "".join(lines))
-        chain.append(f"[{last}]ass='{ass}'[v]" if chain else f"[0:v]ass='{ass}'[v]")
+        fonts = ROOT / "assets/fonts"  # B* styles: static Bricolage Grotesque cuts (OFL)
+        chain.append(f"[{last if chain else '0:v'}]ass='{ass}':fontsdir='{fonts}'[v]")
         if spec.get("music"):  # own/royalty-free track only; fades in/out, volume via "music_vol"
             audio = ["-i", spec["music"]]
             chain.append(f"[{len(parts)}:a]atrim=0:{total:.3f},volume={spec.get('music_vol', 0.8)},"

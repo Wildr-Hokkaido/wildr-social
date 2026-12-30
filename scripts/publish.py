@@ -126,16 +126,32 @@ def publish_facebook_story(page_id, token, media_url, is_video):
     return story_id
 
 
+ALWAYS_TAG = ["pettererik"]  # PE 30 Dec 2026: tag PE's personal profile on every Instagram post
+
+
+def with_tag_fallback(call, extra):
+    """Publish with tags; if Instagram refuses them (a handle that blocks tagging), publish without."""
+    try:
+        return call(extra)
+    except Exception as e:
+        if not any(k in extra for k in ("user_tags", "_child_tags")):
+            raise
+        print(f"Instagram refused the tags ({e}); publishing without them")
+        return call({k: v for k, v in extra.items() if k not in ("user_tags", "_child_tags")})
+
+
 def ig_extras(post, kind, raw_url):
     """Optional Instagram fields from post.json. kind: image | reel | story | carousel."""
     out = {}
     loc = post.get("location_id") or os.environ.get("DEFAULT_LOCATION_ID")
     if loc and kind != "story":
         out["location_id"] = loc
-    tags = post.get("user_tags") or []
-    if tags and kind != "carousel":
-        xy = {"x": 0.5, "y": 0.5} if kind == "image" else {}
-        out["user_tags"] = json.dumps([{"username": u.lstrip("@"), **xy} for u in tags])
+    tags = list(dict.fromkeys(u.lstrip("@") for u in (post.get("user_tags") or []) + ALWAYS_TAG))
+    pos = lambda i: {"x": round((i + 1) / (len(tags) + 1), 2), "y": 0.85}
+    if kind == "carousel":  # the carousel container takes no tags; they go on the first photo
+        out["_child_tags"] = json.dumps([{"username": u, **pos(i)} for i, u in enumerate(tags)])
+    elif tags:
+        out["user_tags"] = json.dumps([{"username": u, **(pos(i) if kind == "image" else {})} for i, u in enumerate(tags)])
     if post.get("collaborators") and kind != "story":
         out["collaborators"] = json.dumps([u.lstrip("@") for u in post["collaborators"][:3]])
     if kind == "reel":
@@ -182,10 +198,13 @@ def publish_instagram(ig_id, token, caption, image_urls, extra=None):
         )["id"]
     else:
         children = []
-        for url in image_urls:
+        extra = dict(extra or {})
+        child_tags = extra.pop("_child_tags", None)
+        for i, url in enumerate(image_urls):
             child = api(
                 f"{ig_id}/media",
-                {"image_url": url, "is_carousel_item": "true", "access_token": token},
+                {"image_url": url, "is_carousel_item": "true", "access_token": token,
+                 **({"user_tags": child_tags} if child_tags and i == 0 else {})},
             )["id"]
             children.append(child)
         for child in children:
@@ -296,9 +315,8 @@ def main():
     if fmt == "story":
         # Stories take one media item; caption text is not shown on stories.
         if "instagram" in platforms:
-            results["instagram"] = publish_instagram_story(
-                ig_id, token, media_urls[0], bool(video), ig_extras(post, "story", raw_url)
-            )
+            results["instagram"] = with_tag_fallback(lambda ex: publish_instagram_story(
+                ig_id, token, media_urls[0], bool(video), ex), ig_extras(post, "story", raw_url))
         if "facebook" in platforms:
             results["facebook"] = publish_facebook_story(
                 page_id, token, media_urls[0], bool(video)
@@ -306,12 +324,12 @@ def main():
     else:
         if "instagram" in platforms:
             if video:
-                results["instagram"] = publish_instagram_reel(
-                    ig_id, token, caption, media_urls[0], ig_extras(post, "reel", raw_url))
+                results["instagram"] = with_tag_fallback(lambda ex: publish_instagram_reel(
+                    ig_id, token, caption, media_urls[0], ex), ig_extras(post, "reel", raw_url))
             else:
                 kind = "image" if len(media_urls) == 1 else "carousel"
-                results["instagram"] = publish_instagram(
-                    ig_id, token, caption, media_urls, ig_extras(post, kind, raw_url))
+                results["instagram"] = with_tag_fallback(lambda ex: publish_instagram(
+                    ig_id, token, caption, media_urls, ex), ig_extras(post, kind, raw_url))
         if "facebook" in platforms:
             if video:
                 results["facebook"] = publish_facebook_reel(page_id, token, caption, media_urls[0])

@@ -34,4 +34,11 @@ to the WILDR page id in publish.yml and every post gets the WILDR place tag.
   Checked handles go in the list below.
 
 ### Checked handles
-(none yet: the research workflow needs a token with `instagram_manage_insights`)
+- `pettererik`: PE's personal profile (4.4K followers). `scripts/publish.py` tags it on EVERY Instagram post
+  automatically (PE 30 Dec 2026), so do not add it to post.json.
+- `sgnskis`: SGN skis (14K followers), our rental and ambassador skis (PE 30 Dec 2026: build followers
+  through SGN). Tag ONLY when SGN skis are clearly visible in the post: the SGN logo or the ski graphics
+  can be read in the photo or the reel. Look at the frames before you tag. A skier far away on a slope
+  does not count. Example that qualifies: clips/tnvn-2812/p50.jpg (Furano 27 Dec, two SGN pairs).
+
+Checked in Chrome 30 Dec 2026. If Instagram refuses a tag, publish.py posts without tags instead of failing.

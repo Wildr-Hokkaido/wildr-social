@@ -1,0 +1,31 @@
+name: Instagram insights
+
+on:
+  workflow_dispatch:
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reach and engagement per post
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          tok = urllib.parse.quote(os.environ["META_TOKEN"]); ig = os.environ["IG_USER_ID"]
+          def get(path):
+              try: return json.loads(urllib.request.urlopen(f"https://graph.facebook.com/v21.0/{path}&access_token={tok}", timeout=60).read())
+              except urllib.error.HTTPError as e: return {"error": json.loads(e.read()).get("error", {})}
+          a = get(f"{ig}?fields=username,followers_count,follows_count,media_count")
+          print("ACCOUNT", {k: a.get(k) for k in ("username","followers_count","media_count")}, a.get("error", {}).get("message", ""))
+          for m in ("reach", "views", "profile_views", "accounts_engaged", "total_interactions"):
+              r = get(f"{ig}/insights?metric={m}&period=day&metric_type=total_value&since={__import__('time').time()-7*86400:.0f}")
+              print("ACCOUNT 7d", m, r.get("data", [{}])[0].get("total_value") if r.get("data") else r.get("error", {}).get("message"))
+          media = get(f"{ig}/media?fields=timestamp,media_product_type,like_count,comments_count,caption&limit=30").get("data", [])
+          for p in media:
+              ins = get(f"{p['id']}/insights?metric=reach,views,saved,shares")
+              v = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])} or ins.get("error", {}).get("message", "")
+              print(p["timestamp"][:16], p.get("media_product_type"), "likes", p.get("like_count"), "comments", p.get("comments_count"), v, "|", (p.get("caption") or "")[:45].replace("\n", " "))
+          EOF

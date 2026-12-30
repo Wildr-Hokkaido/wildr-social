@@ -222,6 +222,37 @@ def publish_facebook(page_id, token, caption, image_urls):
     return result["id"]
 
 
+SHARE_TEXT = {
+    "no": "📣 Ny Wildr-post er ute nå. Del den i storyen din (trykk på papirflyet, så «Legg til i story»), så når den flere enn de 28 som følger oss.",
+    "en": "📣 A new Wildr post is live. Please share it to your story (tap the paper plane, then \"Add to story\") so it reaches more than our followers.",
+}
+
+
+def notify_team(results, token):
+    """Ask the team to share each new feed post (PE, 30 Dec 2026). Bot tokens and chat ids are secrets."""
+    links = []
+    if results.get("instagram"):
+        try:
+            r = json.loads(urllib.request.urlopen(f"{GRAPH}/{results['instagram']}?fields=permalink&access_token={urllib.parse.quote(token)}", timeout=30).read())
+            links.append("Instagram: " + r["permalink"])
+        except Exception as e:
+            print(f"permalink failed: {e}")
+    if results.get("facebook"):
+        page, _, post_id = results["facebook"].partition("_")
+        links.append(f"Facebook: https://www.facebook.com/{page}/posts/{post_id}")
+    if not links:
+        return
+    for bot, lang in (("TG_CREW", "no"), ("TG_TEAM", "en")):
+        tok, chats = os.environ.get(bot + "_TOKEN"), os.environ.get(bot + "_CHATS", "").split()
+        for chat in chats if tok else []:
+            data = urllib.parse.urlencode({"chat_id": chat, "text": SHARE_TEXT[lang] + "\n\n" + "\n".join(links)}).encode()
+            try:
+                urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=30)
+            except Exception as e:  # a failed nudge must never fail the publish run
+                print(f"telegram {bot} failed: {e}")
+        print(f"share nudge: {bot} -> {len(chats) if tok else 0} chats")
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     queue_dir = os.environ.get("QUEUE_DIR", "queue")
@@ -287,6 +318,8 @@ def main():
             else:
                 results["facebook"] = publish_facebook(page_id, token, caption, media_urls)
 
+    if fmt != "story":
+        notify_team(results, token)
     post["published"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **results}
     (post_dir / "post.json").write_text(json.dumps(post, indent=2, ensure_ascii=False))
     dest = ROOT / "posted" / post_dir.name

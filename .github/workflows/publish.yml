@@ -29,6 +29,10 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          TG_CREW_TOKEN: ${{ secrets.TG_CREW_TOKEN }}
+          TG_CREW_CHATS: ${{ secrets.TG_CREW_CHATS }}
+          TG_TEAM_TOKEN: ${{ secrets.TG_TEAM_TOKEN }}
+          TG_TEAM_CHATS: ${{ secrets.TG_TEAM_CHATS }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 scripts/publish.py
 

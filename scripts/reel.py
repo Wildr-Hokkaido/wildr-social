@@ -17,7 +17,7 @@ Spec (JSON):
   ]
 }
 Text times are on the final timeline. Photos get a slow zoom, segments crossfade (XF seconds).
-No music: add a trending sound in Instagram when publishing.
+Music: always set "music" to a track in assets/music/ (Pixabay, see SOURCES.md). Instagram cannot add music after publishing (PE 30 Dec 2026).
 """
 import json
 import re

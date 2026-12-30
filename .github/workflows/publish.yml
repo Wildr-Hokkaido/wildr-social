@@ -3,7 +3,7 @@ name: Publish next social post
 on:
   schedule:
     # Mon/Wed/Fri 08:00 UTC = 18:00 AEST / 10:00 CEST
-    - cron: "0 8,16 * * *"   # twice a day in season (PE 30 Dec 2026), was daily from 26 Dec
+    - cron: "40 6,18 * * *"   # 07:40 and 19:40 Oslo in winter (PE 30 Dec 2026); GitHub runs late, so posts land around 08 and 20
   workflow_dispatch:
     inputs:
       dry_run:

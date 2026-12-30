@@ -1,0 +1,90 @@
+{
+ "out": "assets/reels/h3-after-ski-food.mp4",
+ "music": "assets/music/lofi-coffee-shop.mp3",
+ "xf": 0.3,
+ "segments": [
+  {
+   "image": "clips/tnvn-3012/95.jpg",
+   "fit": true,
+   "dur": 3.0
+  },
+  {
+   "image": "clips/tnvn-3012/97.jpg",
+   "fit": true,
+   "dur": 2.6
+  },
+  {
+   "image": "clips/tnvn-3012/85.jpg",
+   "fit": true,
+   "dur": 2.8
+  },
+  {
+   "video": "clips/kuro-2912/video-090532.mp4",
+   "start": 5,
+   "dur": 3.0
+  },
+  {
+   "image": "clips/tnvn-3012/92.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "clips/tnvn-3012/87.jpg",
+   "dur": 2.6
+  },
+  {
+   "image": "clips/tnvn-3012/93.jpg",
+   "fit": true,
+   "dur": 2.6
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski Hokkaido with us",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 2.8,
+   "text": "WHAT WE EAT\nAFTER *SKIING*",
+   "style": "Punch",
+   "pos": [
+    540,
+    640
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 2.8,
+   "t1": 4.9,
+   "text": "Yakiniku: you grill it yourself",
+   "style": "Low"
+  },
+  {
+   "t0": 5.1,
+   "t1": 10.0,
+   "text": "Five local sakes to taste",
+   "style": "Low"
+  },
+  {
+   "t0": 10.3,
+   "t1": 12.4,
+   "text": "Kumasasa tea from Kamikawa",
+   "style": "Low"
+  },
+  {
+   "t0": 12.6,
+   "t1": 14.7,
+   "text": "Matcha ohagi",
+   "style": "Low"
+  },
+  {
+   "t0": 14.9,
+   "t1": 17.0,
+   "text": "Fruit ice: grape, apple, muscat, peach",
+   "style": "Low"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "out": "assets/reels/h1-thien-office.mp4",
+ "music": "assets/music/upbeat-indie-rock.mp3",
+ "xf": 0.3,
+ "segments": [
+  {
+   "video": "clips/tnvn-2812/sj22.mp4",
+   "start": 0,
+   "dur": 3.3
+  },
+  {
+   "video": "clips/tnvn-2812/sj23.mp4",
+   "start": 0,
+   "dur": 3.0
+  },
+  {
+   "video": "clips/tnvn-2812/sj24.mp4",
+   "start": 9,
+   "dur": 4.0
+  },
+  {
+   "video": "clips/tnvn-2812/sj24.mp4",
+   "start": 26,
+   "dur": 4.0
+  },
+  {
+   "image": "clips/tnvn-3012/95.jpg",
+   "fit": true,
+   "dur": 3.2
+  },
+  {
+   "endcard": true,
+   "dur": 2.6,
+   "line1": "Ski Hokkaido with us",
+   "line2": "wildr.shop"
+  }
+ ],
+ "texts": [
+  {
+   "t0": 0.2,
+   "t1": 3.0,
+   "text": "MY OFFICE\nTHIS *WEEK*",
+   "style": "Punch",
+   "pos": [
+    540,
+    640
+   ],
+   "pop": true,
+   "size": 140
+  },
+  {
+   "t0": 3.2,
+   "t1": 12.9,
+   "text": "Asahidake, Hokkaido",
+   "style": "Low"
+  },
+  {
+   "t0": 13.2,
+   "t1": 15.9,
+   "text": "Then yakiniku with the guests",
+   "style": "Low"
+  }
+ ]
+}

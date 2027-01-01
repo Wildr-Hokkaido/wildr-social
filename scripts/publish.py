@@ -62,6 +62,32 @@ def wait_ready(container_id: str, token: str, attempts: int = 20):
     sys.exit(f"Container {container_id} never finished processing")
 
 
+# Errors Meta returns on media_publish when the container is not ready yet or the
+# lookup briefly fails ("Media Not Found" 24/2207006, "not ready" 9007/2207027).
+RETRYABLE_PUBLISH = {(24, 2207006), (9007, 2207027)}
+
+
+def publish_container(ig_id: str, container: str, token: str, attempts: int = 5) -> dict:
+    """Call media_publish, retrying transient 'media not found / not ready' errors."""
+    for attempt in range(1, attempts + 1):
+        data = urllib.parse.urlencode({"creation_id": container, "access_token": token}).encode()
+        req = urllib.request.Request(f"{GRAPH}/{ig_id}/media_publish", data=data)
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=120).read())
+        except urllib.error.HTTPError as e:
+            body = e.read().decode()
+            try:
+                err = json.loads(body).get("error", {})
+            except ValueError:
+                err = {}
+            key = (err.get("code"), err.get("error_subcode"))
+            if attempt < attempts and (key in RETRYABLE_PUBLISH or err.get("is_transient")):
+                print(f"media_publish attempt {attempt} failed ({key}); retrying in 15s")
+                time.sleep(15)
+                continue
+            sys.exit(f"Graph API error on /{ig_id}/media_publish: {body[:800]}")
+
+
 def rupload(upload_url: str, token: str, file_url: str):
     """Tell Meta's resumable-upload endpoint to pull the video from a URL."""
     req = urllib.request.Request(
@@ -167,7 +193,7 @@ def publish_instagram_story(ig_id, token, media_url, is_video, extra=None):
     params["video_url" if is_video else "image_url"] = media_url
     container = api(f"{ig_id}/media", params)["id"]
     wait_ready(container, token, attempts=60)
-    result = api(f"{ig_id}/media_publish", {"creation_id": container, "access_token": token})
+    result = publish_container(ig_id, container, token)
     print(f"Instagram: published story {result['id']}")
     return result["id"]
 
@@ -185,7 +211,7 @@ def publish_instagram_reel(ig_id, token, caption, video_url, extra=None):
         },
     )["id"]
     wait_ready(container, token, attempts=60)  # video processing takes a while
-    result = api(f"{ig_id}/media_publish", {"creation_id": container, "access_token": token})
+    result = publish_container(ig_id, container, token)
     print(f"Instagram: published reel {result['id']}")
     return result["id"]
 
@@ -220,7 +246,7 @@ def publish_instagram(ig_id, token, caption, image_urls, extra=None):
             },
         )["id"]
     wait_ready(container, token)
-    result = api(f"{ig_id}/media_publish", {"creation_id": container, "access_token": token})
+    result = publish_container(ig_id, container, token)
     print(f"Instagram: published media {result['id']}")
     return result["id"]
 

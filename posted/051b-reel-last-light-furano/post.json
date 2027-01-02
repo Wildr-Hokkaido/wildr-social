@@ -5,5 +5,10 @@
   "platforms": [
     "instagram",
     "facebook"
-  ]
+  ],
+  "published": {
+    "at": "2027-01-02T00:10:15Z",
+    "instagram": "18209019256387619",
+    "facebook": "1983820869652330"
+  }
 }
